@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Havana Classic Cars | Classic Car Tours in Cuba</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Montserrat', sans-serif;
+  background:#f4f4f4;
+  color:#333;
+  line-height:1.6;
+}
+header{
+  position: relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+  overflow:hidden;
+}
+header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: 
+    url("https://media.traveler.es/photos/61377896030de94d067fdadc/16:9/w_2560%2Cc_limit/205920.jpg"),
+    url("https://media.traveler.es/photos/61377896030de94d067fdadc/16:9/w_2560%2Cc_limit/205920.jpg"),
+    url("https://media.traveler.es/photos/61377896030de94d067fdadc/16:9/w_2560%2Cc_limit/205920.jpg");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-blend-mode: overlay;
+  opacity:0.8;
+  filter: brightness(0.7);
+  z-index:0;
+}
+header div {
+  position: relative;
+  z-index:1;
+}
+header h1{
+  font-family: 'Playfair Display', serif;
+  font-size:4.5rem;
+  letter-spacing:2px;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.7);
+  margin-bottom:20px;
+}
+header p{
+  font-size:1.4rem;
+  max-width:750px;
+  margin:auto;
+}
+#language-selector{
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+}
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:15px 35px;
+  background:#25d366;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  font-size:1.1rem;
+  transition:0.3s;
+}
+.btn:hover{
+  background:#1ebe57;
+}
+section{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+h2{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:2.6rem;
+  font-family: 'Playfair Display', serif;
+  font-weight:700;
+}
+.services-wrapper{
+  position:relative;
+}
+.services-container{
+  display:flex;
+  overflow-x:auto;
+  gap:20px;
+  padding-bottom:20px;
+  scroll-behavior:smooth;
+}
+.service{
+  min-width:300px;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  flex-shrink:0;
+  background:white;
+  cursor:pointer;
+}
+.service img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.service h3{
+  text-align:center;
+  padding:15px 10px 5px;
+  font-weight:700;
+  font-size:1.2rem;
+}
+.service p{
+  text-align:center;
+  padding:0 10px 15px;
+  font-size:1rem;
+  color:#555;
+}
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background: rgba(255,255,255,0.4);
+  border:none;
+  font-size:2rem;
+  cursor:pointer;
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: all 0.3s ease;
+  z-index:10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.arrow-left{
+  left:-20px;
+}
+.arrow-right{
+  right:-20px;
+}
+.arrow:hover{
+  background: rgba(255,255,255,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+footer{
+  background:#222;
+  color:#ccc;
+  text-align:center;
+  padding:25px;
+  font-size:1rem;
+}
+.card-select{
+  max-width:400px;
+  margin:40px auto;
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+.card-select h3{
+  text-align:center;
+  margin-bottom:25px;
+  font-family: 'Playfair Display', serif;
+  font-weight:700;
+  font-size:1.6rem;
+}
+.card-select label{
+  font-weight:600;
+  font-size:1rem;
+}
+.card-select select, .card-select button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  font-size:1rem;
+}
+.card-select button{
+  background:#25d366;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:1.1rem;
+}
+.card-select button:hover{
+  background:#1ebe57;
+}
+
+/* Galería de destinos */
+.galeria-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  justify-items: center;
+  padding: 20px 0;
+}
+.galeria-grid img{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.galeria-grid img:hover{
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Animación imágenes interactivas */
+.interactive-img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.interactive-img:hover,
+.interactive-img:active {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<!-- Selector de idioma -->
+<select id="language-selector">
+  <option value="es">Español</option>
+  <option value="en">English</option>
+</select>
+
+<header>
+  <div>
+    <h1>Havana Classic Cars</h1>
+    <p>Descubre Cuba a bordo de autos clásicos con chofer. Experiencias personalizadas, tours privados y traslados exclusivos.</p>
+    <a class="btn" href="#tours">Explora nuestros servicios y autos</a>
+  </div>
+</header>
+
+<section id="tours">
+<h2>Nuestros Tours y Servicios</h2>
+
+<div class="services-wrapper">
+  <button class="arrow arrow-left">&#10094;</button>
+  <div class="services-container" id="services">
+
+    <div class="service" onclick="mostrarGaleria('traslados')">
+      <img src="https://cms.w2m.com/dam/Sites/Flowo/imagenes-blog/blog/HabanaViejaBlog.jpg" alt="Traslados por la ciudad - Plaza" class="interactive-img">
+      <h3>Traslados por la ciudad</h3>
+      <p>Recorre La Habana cómodamente en un auto clásico, disfrutando de cada rincón histórico de la ciudad.</p>
+    </div>
+
+    <div class="service" onclick="mostrarGaleria('aeropuerto')">
+      <img src="https://diariodecuba.com/sites/default/files/images/2025-01/inversiones-aeropuertos.jpg" alt="Recogida en aeropuerto - Avión" class="interactive-img">
+      <h3>Recogida en Aeropuerto</h3>
+      <p>Llega a tu destino sin complicaciones con nuestro servicio de recogida rápida y segura.</p>
+    </div>
+
+    <div class="service" onclick="mostrarGaleria('habana')">
+      <img src="https://www.wildernesstravel.com/wp-content/uploads/2025/01/cuba-havana-cars-buildings.jpg" alt="Tour por La Habana - Malecon" class="interactive-img">
+      <h3>Tour por La Habana</h3>
+      <p>Explora la ciudad vieja, el Malecón y sus emblemáticos lugares mientras disfrutas del estilo vintage de nuestros autos.</p>
+    </div>
+
+    <div class="service" onclick="mostrarGaleria('varadero')">
+      <img src="https://images.visitarcuba.org/Playa-de-Varadero.jpg" alt="Viaje a Varadero - Playa" class="interactive-img">
+      <h3>Viaje a Varadero</h3>
+      <p>Relájate en las playas más icónicas de Cuba con un viaje privado y exclusivo.</p>
+    </div>
+
+    <div class="service" onclick="mostrarGaleria('vinales')">
+      <img src="https://viajeskronoscuba.com/galleries/cache/cover/uploads/excursion/36234/vinales-valley-with-lunch-included-tour-346.jpeg" alt="Excursión a Viñales - Montaña" class="interactive-img">
+      <h3>Excursión a Viñales</h3>
+      <p>Admira los paisajes naturales y la cultura local mientras recorres el Valle de Viñales en nuestros autos clásicos.</p>
+    </div>
+
+  </div>
+  <button class="arrow arrow-right">&#10095;</button>
+</div>
+</section>
+
+<section id="catalogo">
+  <h2>Exhibición de Autos</h2>
+  <div class="services-wrapper">
+    <button class="arrow arrow-left" id="catalogo-left">&#10094;</button>
+    <div class="services-container" id="catalogo-container">
+
+      <div class="service">
+        <img src="https://viajeskronoscuba.com/galleries/cache/cover/uploads/excursion/71961/old-havana-private-tour-in-american-classic-cars-220.jpeg" alt="Auto 1" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://www.flashpack.com/wp-content/uploads/2023/05/FLASH-PACK-2023_HAVANA_CARS_002.jpg" alt="Auto 2" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://mshanken.imgix.net/cao/16_9/cuba-cars-6-1600.jpg" alt="Auto 3" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://static.independent.co.uk/s3fs-public/thumbnails/image/2017/02/09/08/cuba-1202440-1920.jpg" alt="Auto 4" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://oldcartours.com/wp-content/uploads/2021/11/buick-50-william-1.jpg" alt="Auto 5" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://www.tourepublic.com/blog/wp-content/uploads/2022/06/Classic-Cars-in-Cuba-scaled.jpg" alt="Auto 6" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://i.ytimg.com/vi/JrSyDfIbtmo/maxresdefault.jpg" alt="Auto 7" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://lujocuba.com/wp-content/uploads/2023/04/car-antique-collectible-vintage.jpg" alt="Auto 8" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://lujocuba.com/wp-content/uploads/2023/04/car-red-vehicle-old-car.jpg" alt="Auto 9" class="interactive-img">
+      </div>
+
+      <div class="service">
+        <img src="https://www.shutterstock.com/image-photo/october-28-2019-colorful-vintage-600nw-2429895343.jpg" alt="Auto 10" class="interactive-img">
+      </div>
+
+    </div>
+    <button class="arrow arrow-right" id="catalogo-right">&#10095;</button>
+  </div>
+</section>
+
+<section id="reserva">
+<div class="card-select">
+  <h3>Reserva tu auto y servicio</h3>
+  <label for="auto">Selecciona tu auto:</label>
+  <select id="auto">
+    <option value="Auto clásico con chofer">Auto clásico con chofer</option>
+    <option value="Auto convertible">Auto convertible</option>
+  </select>
+
+  <label for="servicio">Selecciona tu servicio:</label>
+  <select id="servicio">
+    <option value="Traslados por la ciudad">Traslados por la ciudad</option>
+    <option value="Recogida en Aeropuerto">Recogida en Aeropuerto</option>
+    <option value="Tour por La Habana">Tour por La Habana</option>
+    <option value="Viaje a Varadero">Viaje a Varadero</option>
+    <option value="Excursión a Viñales">Excursión a Viñales</option>
+  </select>
+
+  <button onclick="reservar()">Reservar vía WhatsApp</button>
+</div>
+</section>
+
+<section id="galeria">
+  <h2>Galería de destinos</h2>
+  <div id="galeria-contenido" class="galeria-grid">
+    <!-- Fotos se cargan dinámicamente -->
+  </div>
+</section>
+
+<footer>
+<p>📍 La Habana, Cuba<br>
+Contáctanos directamente por WhatsApp para atención personalizada</p>
+</footer>
+
+<script>
+const container = document.getElementById('services');
+const btnLeft = document.querySelector('.arrow-left');
+const btnRight = document.querySelector('.arrow-right');
+
+btnLeft.addEventListener('click', ()=>{container.scrollBy({left:-320, behavior:'smooth'})});
+btnRight.addEventListener('click', ()=>{container.scrollBy({left:320, behavior:'smooth'})});
+
+function reservar(){
+  const auto = document.getElementById('auto').value;
+  const servicio = document.getElementById('servicio').value;
+  const tuNumero = "5354833673";
+  const mensaje = `Hola Maiky, un cliente está interesado.\n🚗 Auto: ${auto}\n🛠️ Servicio: ${servicio}\n📞 Por favor coordinar.`;
+  const url = "https://wa.me/" + tuNumero + "?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank");
+}
+
+function mostrarGaleria(servicio){
+  const galeria = document.getElementById('galeria-contenido');
+  galeria.innerHTML = "";
+  let fotos = [];
+
+  switch(servicio){
+    case 'traslados':
+      fotos = [
+        'https://www.nostalgicarcuba.com/sites/default/files/2020-06/tour_01.jpg',
+        'https://media.traveler.es/photos/61377896030de94d067fdadc/16:9/w_2560%2Cc_limit/205920.jpg',
+        'https://c8.alamy.com/comp/2BMWWDH/colourful-classic-cars-around-parque-central-havana-cuba-2BMWWDH.jpg',
+        'https://www.caribbeantours.ch/wp-content/uploads/2022/05/bt-havana-malecon-from-convertible-american-car-caribbean-tours.jpg',
+        'https://progresoweekly.us/wp-content/uploads/2023/11/34285636846_fa808acfa8_h-1024x612.jpg'
+      ];
+      break;
+    case 'aeropuerto':
+      fotos = [
+        'https://havana-airport.org/wp-content/uploads/2019/09/8.jpg',
+        'https://havanatimesenespanol.org/wp-content/gallery/terminal-2-welcome-to-cuba/terminal-2-d.jpg',
+        'https://cubaenmiami.b-cdn.net/wp-content/uploads/2020/03/aeropuerto-internacional-habana-cuba.jpg',
+        'https://static.hosteltur.com/app/public/uploads/img/articles/2014/07/01/L_5c1a3c0f2f771_aeropuerto_la_habana.jpg',
+        'https://cdn.mediawpaccore.net/wp-content/uploads/2023/01/17170906/MG_0818CN-1.jpg'
+      ];
+      break;
+    case 'habana':
+      fotos = [
+        'https://cdn.todocuba.org/wp-content/uploads/2016/03/NeedPix.jpg',
+        'https://www.revistamascuba.com/wp-content/uploads/2020/08/fabrica-fac.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/e/ef/Entradadelcementeriodeclb6.jpg',
+        'https://i.pinimg.com/736x/39/40/c8/3940c82edefff16013882d1adf9c4c20.jpg',
+        'https://panamericanworld.com/wp-content/uploads/2023/10/Centro-Historico-de-La-Habana-Vieja.jpg'
+      ];
+      break;
+    case 'varadero':
+      fotos = [
+        'https://c8.alamy.com/zooms/9/7f56b028d11b4d93a7214d826c7d1ef7/phapfh.jpg',
+        'https://www.beyondtheordinary.co.uk/wp-content/uploads/2019/06/Paradisus-Varadero-Pool-Aerial.jpg',
+        'https://www.dimecuba.com/revista/wp-content/uploads/2021/02/mejores-hoteles-varadero-cuba.jpg',
+        'https://images.viajescuba.org/varadero.jpg',
+        'https://cdn0.celebritax.com/sites/default/files/styles/rectangle_blur_1200x900/public/1611942391-cueva-saturno-excursion-obligatoria-vas-varadero.jpg'
+      ];
+      break;
+    case 'vinales':
+      fotos = [
+        'https://www.excelenciascuba.com/sites/default/files/sites/default/files/cuba/imagenes_noticias/minipaisajecuba_0.jpg',
+        'https://www.travelawaits.com/wp-content/uploads/2021/04/9fe4992380fa426a8a2467666fd679fe499.jpg',
+        'https://st2.depositphotos.com/1017187/8718/i/950/depositphotos_87189514-stock-photo-vinales-cuba-september-13-2015.jpg',
+        'https://cubaniatravel.com/wp-content/uploads/2018/11/F0A3700.jpg',
+        'https://www.lovecuba.com/blog/wp-content/uploads/2024/10/must.jpg'
+      ];
+      break;
+  }
+
+  fotos.forEach(foto=>{
+    const img = document.createElement('img');
+    img.src = foto;
+    img.classList.add('interactive-img');
+    galeria.appendChild(img);
+  });
+
+  galeria.scrollIntoView({behavior: "smooth"});
+}
+
+const catalogoContainer = document.getElementById('catalogo-container');
+const catalogoLeft = document.getElementById('catalogo-left');
+const catalogoRight = document.getElementById('catalogo-right');
+
+catalogoLeft.addEventListener('click', ()=>{catalogoContainer.scrollBy({left:-320, behavior:'smooth'})});
+catalogoRight.addEventListener('click', ()=>{catalogoContainer.scrollBy({left:320, behavior:'smooth'})});
+
+// Traducción
+const langSelector = document.getElementById('language-selector');
+const textos = {
+  es: {
+    headerTitle: "Havana Classic Cars",
+    headerP: "Descubre Cuba a bordo de autos clásicos con chofer. Experiencias personalizadas, tours privados y traslados exclusivos.",
+    headerBtn: "Explora nuestros servicios y autos",
+    toursTitle: "Nuestros Tours y Servicios",
+    services: [
+      {title:"Traslados por la ciudad", desc:"Recorre La Habana cómodamente en un auto clásico, disfrutando de cada rincón histórico de la ciudad."},
+      {title:"Recogida en Aeropuerto", desc:"Llega a tu destino sin complicaciones con nuestro servicio de recogida rápida y segura."},
+      {title:"Tour por La Habana", desc:"Explora la ciudad vieja, el Malecón y sus emblemáticos lugares mientras disfrutas del estilo vintage de nuestros autos."},
+      {title:"Viaje a Varadero", desc:"Relájate en las playas más icónicas de Cuba con un viaje privado y exclusivo."},
+      {title:"Excursión a Viñales", desc:"Admira los paisajes naturales y la cultura local mientras recorres el Valle de Viñales en nuestros autos clásicos."}
+    ],
+    catalogoTitle:"Exhibición de Autos",
+    reservaTitle:"Reserva tu auto y servicio",
+    autoLabel:"Selecciona tu auto:",
+    servicioLabel:"Selecciona tu servicio:",
+    btnReservar:"Reservar vía WhatsApp",
+    galeriaTitle:"Galería de destinos",
+    footer:"📍 La Habana, Cuba<br>Contáctanos directamente por WhatsApp para atención personalizada",
+    autoOptions:["Auto clásico con chofer","Auto convertible"],
+    servicioOptions:["Traslados por la ciudad","Recogida en Aeropuerto","Tour por La Habana","Viaje a Varadero","Excursión a Viñales"]
+  },
+  en: {
+    headerTitle: "Havana Classic Cars",
+    headerP: "Discover Cuba aboard classic cars with driver. Personalized experiences, private tours, and exclusive transfers.",
+    headerBtn: "Explore our services and cars",
+    toursTitle: "Our Tours and Services",
+    services: [
+      {title:"City Transfers", desc:"Tour Havana comfortably in a classic car, enjoying every historic corner of the city."},
+      {title:"Airport Pickup", desc:"Arrive at your destination without hassle with our fast and secure pickup service."},
+      {title:"Havana Tour", desc:"Explore the old city, the Malecón, and its iconic spots while enjoying the vintage style of our cars."},
+      {title:"Trip to Varadero", desc:"Relax on Cuba’s most iconic beaches with a private and exclusive trip."},
+      {title:"Viñales Excursion", desc:"Admire natural landscapes and local culture while touring Viñales Valley in our classic cars."}
+    ],
+    catalogoTitle:"Car Exhibition",
+    reservaTitle:"Book your car and service",
+    autoLabel:"Select your car:",
+    servicioLabel:"Select your service:",
+    btnReservar:"Book via WhatsApp",
+    galeriaTitle:"Destination Gallery",
+    footer:"📍 Havana, Cuba<br>Contact us directly via WhatsApp for personalized attention",
+    autoOptions:["Classic Car with Driver","Convertible Car"],
+    servicioOptions:["City Transfers","Airport Pickup","Havana Tour","Trip to Varadero","Viñales Excursion"]
+  }
+};
+
+function traducir(lang){
+  document.querySelector('header h1').textContent = textos[lang].headerTitle;
+  document.querySelector('header p').textContent = textos[lang].headerP;
+  document.querySelector('.btn').textContent = textos[lang].headerBtn;
+  document.querySelector('#tours h2').textContent = textos[lang].toursTitle;
+  const serviciosElems = document.querySelectorAll('#services .service');
+  serviciosElems.forEach((s,i)=>{
+    s.querySelector('h3').textContent = textos[lang].services[i].title;
+    s.querySelector('p').textContent = textos[lang].services[i].desc;
+  });
+  document.querySelector('#catalogo h2').textContent = textos[lang].catalogoTitle;
+  document.querySelector('#reserva h3').textContent = textos[lang].reservaTitle;
+  document.querySelector('label[for="auto"]').textContent = textos[lang].autoLabel;
+  document.querySelector('label[for="servicio"]').textContent = textos[lang].servicioLabel;
+  document.querySelector('#reserva button').textContent = textos[lang].btnReservar;
+  const autoSelect = document.getElementById('auto');
+  autoSelect.innerHTML = '';
+  textos[lang].autoOptions.forEach(o=>{
+    const opt = document.createElement('option'); opt.value=o; opt.textContent=o;
+    autoSelect.appendChild(opt);
+  });
+  const servicioSelect = document.getElementById('servicio');
+  servicioSelect.innerHTML = '';
+  textos[lang].servicioOptions.forEach(o=>{
+    const opt = document.createElement('option'); opt.value=o; opt.textContent=o;
+    servicioSelect.appendChild(opt);
+  });
+  document.querySelector('#galeria h2').textContent = textos[lang].galeriaTitle;
+  document.querySelector('footer p').innerHTML = textos[lang].footer;
+}
+
+// Detectar idioma del navegador
+const userLang = navigator.language || navigator.userLanguage;
+const initialLang = userLang.startsWith('en') ? 'en' : 'es';
+langSelector.value = initialLang;
+traducir(initialLang);
+
+langSelector.addEventListener('change', e=>{
+  traducir(e.target.value);
+});
+</script>
+
+</body>
+</html>
